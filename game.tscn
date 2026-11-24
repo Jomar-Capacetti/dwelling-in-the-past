@@ -1759,7 +1759,7 @@ sources/0 = SubResource("TileSetAtlasSource_e2o6t")
 
 [node name="Game" type="Node2D" unique_id=2092347791]
 
-[node name="TileMap" type="TileMap" parent="." unique_id=1228748563]
+[node name="TilesMap" type="TileMap" parent="." unique_id=1228748563]
 texture_filter = 1
 tile_set = SubResource("TileSet_71xk1")
 format = 2
