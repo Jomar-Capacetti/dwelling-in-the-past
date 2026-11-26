@@ -14,6 +14,10 @@ config/name="Dwelling in the past"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Global="*uid://j05ux64rwfmj"
+
 [display]
 
 window/stretch/mode="canvas_items"
