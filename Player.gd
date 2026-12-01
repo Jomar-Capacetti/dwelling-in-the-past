@@ -47,22 +47,22 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction * SPEED
 		if is_on_floor():
-			$WalkCycle.visible = true
+			$Walk.visible = true
 			$AnimatedSprite2D.visible = false
-			$JumpCycle.visible = false
+			$Jump.visible = false
 		else:
-			$WalkCycle.visible = false
+			$Walk.visible = false
 			$AnimatedSprite2D.visible = false
-			$JumpCycle.visible = true
+			$Jump.visible = true
 	else:
 		velocity.x = move_toward(velocity.x, 0.2, SPEED)
 		if is_on_floor():
-			$WalkCycle.visible = false
-			$AnimatedSprite2D.visible = true
-			$JumpCycle.visible = false
+			$Walk.visible = false
+			$Idle.visible = true
+			$Jump.visible = false
 		else:
-			$WalkCycle.visible = false
-			$JumpCycle.visible = true
+			$Walk.visible = false
+			$Jump.visible = true
 			$AnimatedSprite2D.visible = false
 	
 	move_and_slide()
@@ -123,7 +123,7 @@ func _on_deal_attack_timer_timeout() -> void:
 	attack_ip = false
 
 func update_health():
-	var healthbar = $healthbar
+	var healthbar = $HealthBar
 	healthbar.value = health
 	if health >= 100:
 		healthbar.visible = false

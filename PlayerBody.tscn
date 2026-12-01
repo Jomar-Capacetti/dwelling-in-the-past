@@ -235,9 +235,17 @@ position = Vector2(-9.536743e-07, 9.536743e-07)
 scale = Vector2(0.51666665, 0.51666665)
 sprite_frames = SubResource("SpriteFrames_71xk1")
 animation = &"Idle"
-frame_progress = 0.45910558
+autoplay = "Idle"
 
 [node name="Collision circle" type="CollisionShape2D" parent="." unique_id=362067289]
 shape = SubResource("CapsuleShape2D_71xk1")
 
 [node name="PlayerHitbox" type="Area2D" parent="." unique_id=1549889134]
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=2088621098]
+offset_left = -16.0
+offset_top = -24.0
+offset_right = 17.0
+offset_bottom = -16.0
+size_flags_vertical = 1
+show_percentage = false
