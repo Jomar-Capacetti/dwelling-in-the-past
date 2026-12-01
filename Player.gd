@@ -10,6 +10,11 @@ var attack_ip = false
 const SPEED = 100.0
 const JUMP_VELOCITY = -270.0
 
+var has_slide = false
+var has_hook = false
+var has_jetjump = false
+var has_radar = false
+var has_amulet = false
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -47,23 +52,27 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction * SPEED
 		if is_on_floor():
-			$Walk.visible = true
-			$AnimatedSprite2D.visible = false
-			$Jump.visible = false
+			$SpriteAnimation.play("Walk")
+			#$Walk.visible = true
+			#$AnimatedSprite2D.visible = false
+			#$Jump.visible = false
 		else:
-			$Walk.visible = false
-			$AnimatedSprite2D.visible = false
-			$Jump.visible = true
+			$SpriteAnimation.play("Jump")
+			#$Walk.visible = false
+			#$AnimatedSprite2D.visible = false
+			#$Jump.visible = true
 	else:
 		velocity.x = move_toward(velocity.x, 0.2, SPEED)
 		if is_on_floor():
-			$Walk.visible = false
-			$Idle.visible = true
-			$Jump.visible = false
+			$SpriteAnimation.play("Idle")
+			#$Walk.visible = false
+			#$Idle.visible = true
+			#$Jump.visible = false
 		else:
-			$Walk.visible = false
-			$Jump.visible = true
-			$AnimatedSprite2D.visible = false
+			$SpriteAnimation.play("Jump")
+			#$Walk.visible = false
+			#$Jump.visible = true
+			#$AnimatedSprite2D.visible = false
 	
 	move_and_slide()
 	if health <= 0:
@@ -82,7 +91,7 @@ func _on_player_hitbox_body_exited(body):
 	if body.has_method("enemy"):
 		enemy_inattack_range = false
 		$regin_timer.start()
-		$AnimatedSprite2D2.visible = false
+		#$AnimatedSprite2D2.visible = false
 
 func enemy_attack():
 	if enemy_inattack_range and enemy_attack_cooldown == true:

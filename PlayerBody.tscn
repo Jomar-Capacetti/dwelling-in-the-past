@@ -230,11 +230,11 @@ height = 32.0
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=965900289]
 script = ExtResource("1_ii5br")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2115622707]
+[node name="SpriteAnimation" type="AnimatedSprite2D" parent="." unique_id=2115622707]
 position = Vector2(-9.536743e-07, 9.536743e-07)
 scale = Vector2(0.51666665, 0.51666665)
 sprite_frames = SubResource("SpriteFrames_71xk1")
-animation = &"Idle"
+animation = &"Swing"
 autoplay = "Idle"
 
 [node name="Collision circle" type="CollisionShape2D" parent="." unique_id=362067289]
