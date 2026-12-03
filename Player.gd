@@ -11,8 +11,8 @@ const SPEED = 100.0
 const JUMP_VELOCITY = -270.0
 
 var has_slide = false
-var has_hook = false
 var has_jetjump = false
+var has_hook = false
 var has_radar = false
 var has_amulet = false
 
