@@ -55,6 +55,9 @@ func _physics_process(delta: float):
 		elif enemy_type == 2:
 			$AnimatedSprite2D.play("AttackMage")
 			$AnimatedSprite2D.flip_h = direction.x < 0
+		elif enemy_type == 3:
+				$AnimatedSprite2D.play("AttackElite")
+				$AnimatedSprite2D.flip_h
 	else:
 		velocity = Vector2.ZERO
 		if enemy_type == 0:
@@ -65,6 +68,9 @@ func _physics_process(delta: float):
 		elif enemy_type == 2:
 			$AnimatedSprite2D.play("IdleMage")
 			$AnimatedSprite2D.flip_h
+		elif enemy_type == 3:
+				$AnimatedSprite2D.play("IdleElite")
+				$AnimatedSprite2D.flip_h
 		
 	move_and_slide()
 	#func _play_if_exists(anim_name: String) -> void:
@@ -105,6 +111,9 @@ func take_damage(amount: int, knockback_dir: Vector2 = Vector2.ZERO, knockback_f
 		elif enemy_type == 2:
 			$AnimatedSprite2D.play("DamageMage")
 			$AnimatedSprite2D.flip_h
+		elif enemy_type == 3:
+				$AnimatedSprite2D.play("DamageElite")
+				$AnimatedSprite2D.flip_h
 		if knockback_dir != Vector2.ZERO: # [ADDED] Applies directional knockback when hit
 			apply_knockback(knockback_dir, knockback_force, knockback_duration)
 		if health <= 0:
@@ -116,6 +125,7 @@ func take_damage(amount: int, knockback_dir: Vector2 = Vector2.ZERO, knockback_f
 			elif enemy_type == 2:
 				$AnimatedSprite2D.play("DeathMage")
 				$AnimatedSprite2D.flip_h
+			
 			self.queue_free()
 		
 func _on_take_dmg_cooldown_timeout() -> void:

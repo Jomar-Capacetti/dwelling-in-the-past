@@ -2994,15 +2994,6 @@ texture = ExtResource("1_e2o6t")
 region_enabled = true
 region_rect = Rect2(0, 0, 52.774292, 286.80173)
 
-[node name="Sprite2D4" type="Sprite2D" parent="Parallax2D/Sprite2D4" unique_id=1955574613]
-z_index = 1
-texture_filter = 2
-position = Vector2(1110.9532, 1420.0701)
-scale = Vector2(61.93539, 21.84508)
-texture = ExtResource("1_e2o6t")
-region_enabled = true
-region_rect = Rect2(0, 0, 52.774292, 286.80173)
-
 [node name="TilesMap" type="TileMap" parent="." unique_id=1228748563]
 texture_filter = 1
 position = Vector2(-73, 9)
@@ -3079,18 +3070,11 @@ scale = Vector2(0.74404764, 0.74404764)
 texture = ExtResource("8_80cx4")
 
 [node name="CharacterBody2D" parent="." unique_id=965900289 instance=ExtResource("2_feb5d")]
-position = Vector2(880, 993)
+position = Vector2(205, -6)
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=988594542]
 position = Vector2(0, 5)
 zoom = Vector2(4, 4)
-
-[node name="Area2D" parent="." unique_id=360111580 instance=ExtResource("3_feb5d")]
-position = Vector2(199, -15)
-
-[node name="Area2D2" parent="." unique_id=1458959521 instance=ExtResource("3_feb5d")]
-position = Vector2(635, -16)
-item_type = 1
 
 [node name="Bat" parent="." unique_id=154352228 instance=ExtResource("4_fc0e3")]
 position = Vector2(538, -12)
@@ -3098,9 +3082,6 @@ position = Vector2(538, -12)
 [node name="Area2D4" parent="." unique_id=29264124 instance=ExtResource("3_feb5d")]
 position = Vector2(764, -325)
 item_type = 1
-
-[node name="Area2D5" parent="." unique_id=178491611 instance=ExtResource("3_feb5d")]
-position = Vector2(1039, -21)
 
 [node name="Area2D6" parent="." unique_id=1526690500 instance=ExtResource("3_feb5d")]
 position = Vector2(1891, -720)
@@ -3167,7 +3148,7 @@ npc_type = 8
 npc_name = "Weird man"
 
 [node name="Npc9" parent="NPC\'s/Npc9" unique_id=1096493823 instance=ExtResource("13_rvswv")]
-position = Vector2(7649, -1705)
+position = Vector2(7483, -1705)
 npc_type = 8
 npc_name = "Weird man"
 dialogue_lines = Array[String](["Hey, did you know that you can hold shift for spring, can double jump & wall jump, and shoot with X!? You need some magical artifacts, tho..."])
@@ -3270,3 +3251,24 @@ enemy_type = 2
 [node name="Shifter3" parent="." unique_id=563209819 node_paths=PackedStringArray("destination_marker") instance=ExtResource("14_215e1")]
 position = Vector2(7430, 1008)
 destination_marker = NodePath("../Shifters/Shifter5/ShiftExits/Marker2D3")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=829693544]
+
+[node name="Sprite2D4" type="Sprite2D" parent="Area2D" unique_id=1955574613]
+modulate = Color(0, 0, 1, 0.23137255)
+texture_filter = 2
+position = Vector2(9062.001, 1682.0001)
+scale = Vector2(127.44398, 21.290209)
+texture = ExtResource("1_e2o6t")
+region_enabled = true
+region_rect = Rect2(0, 0, 52.774292, 286.80173)
+
+[node name="Bat2" parent="." unique_id=820282055 instance=ExtResource("4_fc0e3")]
+position = Vector2(9594, -425)
+enemy_type = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=882811433]
+modulate = Color(0, 1, 0.44705883, 0.21568628)
+position = Vector2(-4479, 1791.4999)
+scale = Vector2(504.74997, 363.93747)
+texture = ExtResource("4_j5wjh")

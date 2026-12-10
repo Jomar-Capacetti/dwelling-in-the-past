@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://duxuv311w8pyo" path="res://Scripts/bat.gd" id="1_tofr1"]
 [ext_resource type="Texture2D" uid="uid://bd3dkhgrimb25" path="res://Assets/Tiles/drone-Sheet.png" id="2_s7bn3"]
 [ext_resource type="Texture2D" uid="uid://dvjtxwqbbpbw3" path="res://Assets/Mage-Sheet Separated Tags.png" id="3_2nxwx"]
+[ext_resource type="Texture2D" uid="uid://d2wdtvhf2g77u" path="res://Assets/Tiles/soldier2.webp" id="3_52xpa"]
 [ext_resource type="Texture2D" uid="uid://b3xrsvv0fbvm3" path="res://Assets/Sheets/dm-blink.png" id="3_qp131"]
 [ext_resource type="Texture2D" uid="uid://w3nxmdjte4eu" path="res://Assets/Sheets/dm-damaged.png" id="4_6do27"]
 [ext_resource type="Texture2D" uid="uid://hyounnjgww2r" path="res://Assets/Sheets/dm-walk.png" id="5_rvmyp"]
@@ -56,6 +57,14 @@ region = Rect2(512, 64, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_4v6dm"]
 atlas = ExtResource("2_s7bn3")
 region = Rect2(576, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmom8"]
+atlas = ExtResource("3_52xpa")
+region = Rect2(0, 60, 64, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gm44"]
+atlas = ExtResource("3_52xpa")
+region = Rect2(64, 60, 64, 60)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_35474"]
 atlas = ExtResource("3_2nxwx")
@@ -409,6 +418,18 @@ region = Rect2(640, 0, 64, 64)
 atlas = ExtResource("2_s7bn3")
 region = Rect2(704, 0, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4nce"]
+atlas = ExtResource("3_52xpa")
+region = Rect2(0, 60, 64, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eeewh"]
+atlas = ExtResource("3_52xpa")
+region = Rect2(64, 60, 64, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8m4l"]
+atlas = ExtResource("3_52xpa")
+region = Rect2(0, 0, 64, 60)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_tc3qs"]
 atlas = ExtResource("3_2nxwx")
 region = Rect2(0, 0, 112, 48)
@@ -495,6 +516,17 @@ animations = [{
 "loop": 1,
 "name": &"AttackDrone",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmom8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gm44")
+}],
+"loop": 1,
+"name": &"AttackElite",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 2.0,
@@ -660,6 +692,11 @@ animations = [{
 "loop": 0,
 "name": &"DamageDrone",
 "speed": 10.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"DamageElite",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -852,6 +889,20 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_y4nce")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eeewh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h8m4l")
+}],
+"loop": 2,
+"name": &"IdleElite",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_tc3qs")
 }, {
 "duration": 1.0,
@@ -903,9 +954,8 @@ script = ExtResource("1_tofr1")
 position = Vector2(0, -1)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_0g5lo")
-animation = &"AttackMage"
+animation = &"AttackElite"
 autoplay = "IdleDrone"
-frame_progress = 0.697172
 
 [node name="Detection_area" type="Area2D" parent="." unique_id=1784622009]
 visible = false
