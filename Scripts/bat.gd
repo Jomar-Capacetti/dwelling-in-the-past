@@ -34,6 +34,8 @@ func _setup_enemy_stats():
 func _physics_process(delta: float):
 	if is_dead:
 		return
+	if not is_on_floor():
+		velocity += get_gravity() * delta
 	if knockback_timer > 0.0:
 		velocity = knockback
 		knockback_timer -= delta
@@ -128,5 +130,5 @@ func update_health():
 		healthbar.visible = true	
 
 func apply_knockback(direction: Vector2, force: float, knockback_duration: float) -> void:
-	knockback = direction * force
+	knockback = direction * force * .5
 	knockback_timer = knockback_duration

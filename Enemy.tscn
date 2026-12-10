@@ -886,11 +886,11 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jckqh"]
-radius = 28.30141
+radius = 50.776585
 height = 131.3631
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1o6k5"]
-radius = 14.0
+radius = 11.0
 height = 28.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tofr1"]
@@ -903,8 +903,9 @@ script = ExtResource("1_tofr1")
 position = Vector2(0, -1)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_0g5lo")
-animation = &"IdleMage"
+animation = &"AttackMage"
 autoplay = "IdleDrone"
+frame_progress = 0.697172
 
 [node name="Detection_area" type="Area2D" parent="." unique_id=1784622009]
 visible = false
@@ -915,12 +916,13 @@ scale = Vector2(1.20146, 1.3093)
 shape = SubResource("CapsuleShape2D_jckqh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1356293758]
-position = Vector2(0, -1)
+position = Vector2(0, -2)
 shape = SubResource("CapsuleShape2D_1o6k5")
 
 [node name="enemy_hitbox" type="Area2D" parent="." unique_id=1881382014]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_hitbox" unique_id=656034593]
+visible = false
 shape = SubResource("CircleShape2D_tofr1")
 
 [node name="take_dmg_cooldown" type="Timer" parent="." unique_id=1123599900]
