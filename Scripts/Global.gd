@@ -2,7 +2,7 @@ extends Node
 
 var player_current_attack = false
 
-var has_slide = false
+var has_slide = true
 var has_jetjump = true
 var has_hook = true
 var has_radar = false
