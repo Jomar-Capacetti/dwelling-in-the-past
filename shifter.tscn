@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d0tuxyvojj84s"]
+
+[ext_resource type="Script" uid="uid://byutoh1t7asae" path="res://Scripts/shifter.gd" id="1_47peh"]
+[ext_resource type="Texture2D" uid="uid://df5awdqna3noi" path="res://Assets/Tiles/Dungeon_Asset_pack/Gates.png" id="2_l2p6a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gft05"]
+size = Vector2(24, 27)
+
+[node name="Shifter" type="Area2D" unique_id=101945084]
+script = ExtResource("1_47peh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=847813256]
+position = Vector2(0, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_l2p6a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=382754964]
+position = Vector2(0, 6.5)
+shape = SubResource("RectangleShape2D_gft05")
+
+[node name="ExitSpawn" type="Marker2D" parent="CollisionShape2D" unique_id=241702020]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
